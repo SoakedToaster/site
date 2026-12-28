@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Timon McLean | Kameraman a střihač, Praha</title>
+  <meta name="description" content="Timon McLean, kameraman, grip a střihač v Praze. Hudební klipy, svatby, reklamy a televize.">
+  <meta property="og:title" content="Timon McLean">
+  <meta property="og:description" content="Kameraman, grip a střihač v Praze.">
+  <meta property="og:type" content="website">
+  <meta name="theme-color" content="#000000">
+  <link rel="preload" href="fonts/big-shoulders-display-latin-800-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="css/fonts.css">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <a class="skip" href="#work">Skip to work</a>
+
+  <header class="hero" id="top">
+    <div class="hero__media" aria-hidden="true">
+      <canvas class="hero__grain"></canvas>
+      <video class="hero__video" muted loop playsinline preload="auto" disablepictureinpicture disableremoteplayback></video>
+    </div>
+
+    <!-- Camera monitor overlay -->
+    <div class="monitor" aria-hidden="true">
+      <span class="monitor__corner monitor__corner--tl"></span>
+      <span class="monitor__corner monitor__corner--tr"></span>
+      <span class="monitor__corner monitor__corner--bl"></span>
+      <span class="monitor__corner monitor__corner--br"></span>
+    </div>
+
+    <div class="hud">
+      <div class="hud__rec" aria-hidden="true"><span class="hud__dot"></span>REC <span class="hud__tc">00:00:00:00</span></div>
+      <nav class="hud__nav" aria-label="Main">
+        <a href="#work" data-tab-link="film" data-t="navFilm"></a>
+        <a href="#work" data-tab-link="other" data-t="navOther"></a>
+        <a href="#work" data-tab-link="reels" data-t="navReels"></a>
+        <a href="#about" data-t="navAbout" data-about></a>
+        <a href="#contact" data-t="navContact"></a>
+        <div class="lang" role="group" data-t-aria="langLabel">
+          <button type="button" data-lang="cs">CZ</button>
+          <button type="button" data-lang="en">EN</button>
+        </div>
+      </nav>
+    </div>
+
+    <div class="hero__title">
+      <h1 class="hero__name">Timon McLean</h1>
+      <p class="hero__role" data-t="role"></p>
+      <p class="hero__lead" data-t="lead"></p>
+    </div>
+  </header>
+
+  <main>
+    <section class="section work" id="work" aria-labelledby="work-title">
+      <h2 class="sr-only" id="work-title" data-t="workTitle"></h2>
+      <div class="tabs" role="tablist" aria-labelledby="work-title">
+        <button type="button" role="tab" class="tabs__tab" id="tab-film" aria-controls="panel-film" data-tab="film"><span data-t="tabFilm"></span></button>
+        <button type="button" role="tab" class="tabs__tab" id="tab-other" aria-controls="panel-other" data-tab="other"><span data-t="tabOther"></span></button>
+        <button type="button" role="tab" class="tabs__tab" id="tab-reels" aria-controls="panel-reels" data-tab="reels"><span data-t="tabReels"></span></button>
+      </div>
+      <div role="tabpanel" class="tabs__panel" id="panel-film" aria-labelledby="tab-film">
+        <div class="films" id="film-list"></div>
+      </div>
+      <div role="tabpanel" class="tabs__panel" id="panel-other" aria-labelledby="tab-other" hidden>
+        <div class="work__grid" id="work-grid"></div>
+        <section class="also" id="also" aria-labelledby="also-title">
+          <h3 class="also__title" id="also-title" data-t="creditsTitle2"></h3>
+          <ul class="also__list" id="also-list"></ul>
+        </section>
+      </div>
+      <div role="tabpanel" class="tabs__panel" id="panel-reels" aria-labelledby="tab-reels" hidden>
+        <div class="reels" id="reel-grid"></div>
+      </div>
+    </section>
+
+    <section class="section about" id="about" aria-labelledby="about-title" data-about>
+      <h2 class="section__title" id="about-title" data-t="aboutTitle"></h2>
+      <div class="about__cols">
+        <div class="about__bio" id="bio"></div>
+        <div class="about__gear">
+          <h3 class="about__gear-title" data-t="gearTitle"></h3>
+          <dl id="gear"></dl>
+        </div>
+      </div>
+    </section>
+
+    <section class="section contact" id="contact" aria-labelledby="contact-title">
+      <h2 class="section__title" id="contact-title" data-t="contactTitle"></h2>
+      <p class="contact__lead" data-t="contactLead"></p>
+      <a class="contact__email" id="email"></a>
+      <dl class="contact__meta" id="contact-meta"></dl>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <span>© <span id="year"></span> Timon McLean</span>
+    <a href="#top">↑</a>
+  </footer>
+
+  <!-- Film page: opens over the site when a film row is clicked -->
+  <dialog class="film-page" id="film-page" aria-labelledby="fp-title">
+    <div class="film-page__bar">
+      <button type="button" class="film-page__back" id="fp-back"><span aria-hidden="true">←</span> <span id="fp-back-label"></span></button>
+      <span class="film-page__count" id="fp-count"></span>
+    </div>
+    <div id="fp-body"></div>
+  </dialog>
+
+  <dialog class="player" id="player">
+    <button type="button" class="player__close" id="player-close" data-t-aria="close">×</button>
+    <div class="player__frame" id="player-frame"></div>
+  </dialog>
+
+  <script src="js/content.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>
