@@ -48,8 +48,12 @@
     var m = url.match(/(?:youtu\.be\/|youtube(?:-nocookie)?\.com\/(?:watch\?(?:.*&)?v=|embed\/|shorts\/|live\/))([\w-]{11})/);
     return m ? m[1] : "";
   }
-  function linkText(url) {
-    if (!url) return t("linkNone");
+  function linkText(url, status) {
+    if (!url) {
+      if (status === "request") return t("linkRequest");
+      if (status === "production") return t("linkProduction");
+      return t("linkNone");
+    }
     if (youtubeId(url)) return t("linkYouTube");
     if (/vimeo\.com/.test(url)) return t("linkVimeo");
     return t("linkOther");
@@ -115,7 +119,7 @@
 
       var h3 = el("div", "film__head");
       h3.appendChild(el("span", "film__label", t("linkLabel")));
-      h3.appendChild(el("span", "film__value" + (f.link ? "" : " film__value--muted"), linkText(f.link)));
+      h3.appendChild(el("span", "film__value" + (f.link || f.linkStatus === "request" ? "" : " film__value--muted"), linkText(f.link, f.linkStatus)));
 
       row.appendChild(h1); row.appendChild(h2); row.appendChild(h3);
       var stills = f.stills || [];
@@ -641,6 +645,53 @@
   });
   player.addEventListener("click", function (e) { if (e.target === player) closePlayer(); });
   $("#player-close").addEventListener("click", closePlayer);
+
+  /* ---------- Showreel with sound, full screen ---------- */
+
+  var showreelBtn = $("#play-showreel");
+  if (S.showreel && showreelBtn) {
+    showreelBtn.hidden = false;
+    showreelBtn.addEventListener("click", function () {
+      openReel(S.showreel, showreelBtn, false);
+      var v = frame.querySelector("video");
+      if (!v) return;
+      v.muted = false;
+      var heroVid = $(".hero__video");
+      if (heroVid) heroVid.pause();
+      // Go full screen straight away (must happen inside the click).
+      // If the browser refuses, the video still plays in the player window.
+      try {
+        if (v.requestFullscreen) v.requestFullscreen().catch(function () {});
+        else if (v.webkitRequestFullscreen) v.webkitRequestFullscreen();
+        else if (v.webkitEnterFullscreen) v.webkitEnterFullscreen();
+      } catch (e) {}
+      var wasFull = false;
+      function onFs() {
+        var fs = document.fullscreenElement || document.webkitFullscreenElement;
+        if (fs === v) { wasFull = true; return; }
+        if (wasFull) done();
+      }
+      function done() {
+        document.removeEventListener("fullscreenchange", onFs);
+        document.removeEventListener("webkitfullscreenchange", onFs);
+        closePlayer();
+      }
+      document.addEventListener("fullscreenchange", onFs);
+      document.addEventListener("webkitfullscreenchange", onFs);
+      v.addEventListener("webkitendfullscreen", done); // iPhone
+      v.addEventListener("ended", function () {
+        var fs = document.fullscreenElement || document.webkitFullscreenElement;
+        if (fs && document.exitFullscreen) document.exitFullscreen().catch(function () {});
+        else done();
+      });
+      player.addEventListener("close", function resume() {
+        player.removeEventListener("close", resume);
+        document.removeEventListener("fullscreenchange", onFs);
+        document.removeEventListener("webkitfullscreenchange", onFs);
+        if (heroVid && !reduceMotion) heroVid.play().catch(function () {});
+      });
+    });
+  }
 
   /* ---------- Hero loop ---------- */
 

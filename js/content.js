@@ -13,12 +13,14 @@ window.SITE = {
   heroLoop: "media/reel.mp4",            // 1080p, for computers
   heroLoopMobile: "media/reel-720.mp4",  // 720p, lighter, for phones
   heroStill: "media/reel-still.jpg",     // still shown instead to visitors who turn off motion
+  // Full showreel with sound, opened full screen by the "Přehrát showreel" button. "" hides the button.
+  showreel: "media/showreel.mp4",
 
   // The "O mně / About" section is switched off for now. Set to true to bring it back.
   showAbout: false,
 
   contact: {
-    email: "Ontimclean@gmail.com",
+    email: "ontimclean@gmail.com",
     phone: "+420 601 534 169",
     instagram: "",              // e.g. "https://instagram.com/yourname" (leave "" to hide)
     ico: ""                     // your IČO as OSVČ (leave "" to hide)
@@ -49,6 +51,7 @@ window.SITE = {
       runtime: { cs: "", en: "" },
       genre: { cs: "Komedie, ve výrobě", en: "Comedy, in production" },
       link: "",
+      linkStatus: "production", // "request" = Na vyžádání, "production" = Ve výrobě
       // Stills from the first ~4 min filmed so far (v0, 1eng). Source: /Volumes/Crucial X9/Uklizec bomb/BOMBAstický film v0 1eng.webm
       // (letterbox crop=1920:1012:0:34; frames picked without burned-in subtitles)
       stills: [
@@ -62,7 +65,6 @@ window.SITE = {
         "media/films/uklizec-bomb/8.jpg",
         "media/films/uklizec-bomb/9.jpg"
       ],
-      // TODO: check the synopsis
       synopsis: {
         cs: "Na policii se hlásí jeden nález bomby za druhým a pyrotechnici nestíhají. Do toho chaosu přichází mladý nováček, který hledá pyrotechnické oddělení. Místo něj narazí na starého uklízeče, který tam před dvaceti lety sám pracoval.",
         en: "Bomb reports keep coming in and the bomb squad can't keep up. Into the chaos walks a young recruit looking for the bomb squad department. Instead he runs into an old cleaner who worked there himself twenty years ago."
@@ -81,6 +83,7 @@ window.SITE = {
       runtime: { cs: "", en: "" },
       genre: { cs: "", en: "" },
       link: "",
+      linkStatus: "production", // "request" = Na vyžádání, "production" = Ve výrobě
       // DaVinci stills (4K PNG -> 1600px JPG). Source: /Volumes/Crucial X9/portfolko/Grafikuv tesar/drive-download-20261228T094003Z-1-001
       stills: [
         "media/films/grafikuv-tesar/3.jpg",
@@ -117,6 +120,7 @@ window.SITE = {
       runtime: { cs: "12–15 min", en: "12–15 min" },
       genre: { cs: "Krátký hraný film", en: "Short fiction film" },
       link: "",
+      linkStatus: "request", // "request" = Na vyžádání, "production" = Ve výrobě
       stills: [
         "media/films/sousede/1.jpg",
         "media/films/sousede/2.jpg",
@@ -154,7 +158,8 @@ window.SITE = {
       role: { cs: "Kamera, gaffer a střih", en: "Cinematography, gaffer and edit" },
       runtime: { cs: "14 min", en: "14 min" },
       genre: { cs: "Krátký hraný film, Akademie Michael", en: "Short fiction film, Akademie Michael" },
-      link: "", // TODO: YouTube / Vimeo link once it's online
+      link: "",
+      linkStatus: "request", // "request" = Na vyžádání, "production" = Ve výrobě
       stills: [
         "media/films/nesamozvany-hrdina/1.jpg",
         "media/films/nesamozvany-hrdina/2.jpg",
@@ -164,7 +169,7 @@ window.SITE = {
         "media/films/nesamozvany-hrdina/6.jpg",
         "media/films/nesamozvany-hrdina/7.jpg"
       ],
-      synopsis: { // TODO: check, written from the script's opening
+      synopsis: {
         cs: "Uprostřed louky stojí úřad, který chrání hodnoty lidstva a spravují ho filozofové. V čekárně sedí klienti ve stejných pláštích, sekretářka Fortisová s každým cinknutím psacího stroje zakládá novou složku a Nesamozvaný hrdina celou dobu mne v kapse předmět, o kterém nikdo neví, co je zač.",
         en: "In the middle of a meadow stands an office that guards the values of humankind, run by philosophers. Clients in identical coats sit in the waiting room, the secretary Fortisová opens a new file with every ding of her typewriter, and the Unappointed Hero keeps turning over something in his pocket that nobody can name."
       },
@@ -197,6 +202,7 @@ window.SITE = {
       runtime: { cs: "17 min", en: "17 min" },
       genre: { cs: "Tragikomedie", en: "Tragicomedy" },
       link: "",
+      linkStatus: "production", // "request" = Na vyžádání, "production" = Ve výrobě
       stills: [
         "media/films/zdravo/1.jpg",
         "media/films/zdravo/2.jpg",
@@ -300,7 +306,7 @@ window.SITE = {
       slug: "canvas",
       title: "CANVAS",
       year: "2026",
-      type: { cs: "Promo video pro podcast", en: "Podcast promo video" },
+      type: { cs: "Promo video", en: "Promo video" },
       role: { cs: "Kamera a střih", en: "Camera and edit" }, // TODO: check
       link: "", // TODO: add the link once it's online
       // Hosted on the site (720p, about 10.5 MB). Source: /Volumes/Crucial X9/Dad promo video/exports/Promo v6.mp4
@@ -316,7 +322,7 @@ window.SITE = {
         "media/work/canvas/8.jpg",
         "media/work/canvas/9.jpg"
       ],
-      about: { cs: "", en: "" },
+      about: { cs: "Promo video pro podcast Canvas.", en: "Promo video for the Canvas podcast." },
       approach: { cs: "", en: "" },
       credits: [
         { role: { cs: "Kamera", en: "Camera" }, name: "Timon McLean" },
@@ -348,7 +354,7 @@ window.SITE = {
       approach: { cs: "", en: "" },
       // From the end credits of the cut.
       credits: [
-        { role: { cs: "Režie", en: "Director" }, name: "Dominik Ross" },
+        { role: { cs: "Režie", en: "Director" }, name: "Dominick Ross" },
         { role: { cs: "Kamera A", en: "Camera A" }, name: "Timon McLean" },
         { role: { cs: "Kamera B", en: "Camera B" }, name: "Matyáš Suchý" },
         { role: { cs: "Asistentka režie", en: "Assistant director" }, name: "Diayana" },
@@ -362,9 +368,9 @@ window.SITE = {
     },
     {
       slug: "zase-stoji-na-krabici",
-      title: "Zase stojí na krabici", // TODO: band name? exact title spelling?
-      year: "2025",
-      type: { cs: "Koncertní video, vlastní projekt", en: "Concert video, passion project" },
+      title: "Zase stojí na krabici",
+      year: "2024",
+      type: { cs: "Aftermovie", en: "Aftermovie" },
       role: { cs: "Kamera a střih", en: "Camera and edit" }, // TODO: check
       link: "",
       // Hosted on the site (720p, about 12 MB), plays in the site's own player.
@@ -380,7 +386,7 @@ window.SITE = {
         "media/work/zase-stoji-na-krabici/8.jpg",
         "media/work/zase-stoji-na-krabici/9.jpg"
       ],
-      about: { cs: "", en: "" },
+      about: { cs: "Krátký aftermovie z koncertu pražské kapely P/\\ST v Liberci z roku 2024.", en: "A short aftermovie from Prague band P/\\ST's concert in Liberec, 2024." },
       approach: { cs: "", en: "" },
       credits: [
         { role: { cs: "Kamera", en: "Camera" }, name: "Timon McLean" },
@@ -389,9 +395,9 @@ window.SITE = {
     },
     {
       slug: "nostra-2024",
-      title: "Nostra 2024", // TODO: what is Nostra (band / event)?
+      title: "Nostra 2024",
       year: "2024",
-      type: { cs: "Koncertní video, vlastní projekt", en: "Concert video, passion project" },
+      type: { cs: "Aftermovie", en: "Aftermovie" },
       role: { cs: "Kamera a střih", en: "Camera and edit" }, // TODO: check
       link: "",
       // Hosted on the site (720p, about 4.5 MB), plays in the site's own player.
@@ -407,7 +413,7 @@ window.SITE = {
         "media/work/nostra-2024/8.jpg",
         "media/work/nostra-2024/9.jpg"
       ],
-      about: { cs: "", en: "" },
+      about: { cs: "Krátký koncertní aftermovie pro pražskou kapelu Nostra.", en: "A short concert aftermovie for the Prague band Nostra." },
       approach: { cs: "", en: "" },
       credits: [
         { role: { cs: "Kamera", en: "Camera" }, name: "Timon McLean" },
@@ -537,8 +543,8 @@ window.SITE = {
     },
     {
       slug: "daniel",
-      title: "Daniel", // TODO: coach's full name or IG handle?
-      type: { cs: "Reel pro trenéra MMA", en: "Reel for an MMA coach" },
+      title: { cs: "Osobní trenér MMA", en: "Personal MMA coach" },
+      type: { cs: "Promo reel", en: "Promo reel" },
       role: { cs: "Kamera a střih", en: "Camera and edit" }, // TODO: check
       year: "2025",
       video: "media/reels/daniel.mp4",
@@ -624,7 +630,7 @@ window.SITE = {
       navAbout: "O mně",
       navContact: "Kontakt",
       role: "Kameraman, grip a střihač v Praze",
-      lead: "Kameraman a střihač, který se stejně dobře cítí při rychlém natáčení v terénu jako při pečlivém skládání každého záběru. Televize, videoklipy, krátké filmy i reklama. Natočeno i sestříháno v Praze.",
+      lead: "Stejně dobře se cítím při rychlém natáčení v terénu jako při pečlivém skládání každého záběru. Televize, videoklipy, krátké filmy i reklama.",
       workTitle: "Práce",
       tabFilm: "Film",
       tabOther: "Videa",
@@ -634,6 +640,7 @@ window.SITE = {
       prevProject: "Předchozí projekt",
       nextProject: "Další projekt",
       playVideo: "Přehrát video",
+      playShowreel: "Přehrát showreel",
       aboutProject: "O projektu",
       typeLabel: "Typ",
       productionLabel: "Produkce",
@@ -643,6 +650,8 @@ window.SITE = {
       position: "Pozice ve štábu",
       linkLabel: "Odkaz",
       linkNone: "Zatím není online",
+      linkRequest: "Na vyžádání",
+      linkProduction: "Ve výrobě",
       linkYouTube: "Na YouTube",
       linkVimeo: "Na Vimeu",
       linkOther: "Online",
@@ -692,7 +701,7 @@ window.SITE = {
       navAbout: "About",
       navContact: "Contact",
       role: "Camera operator, grip and editor in Prague",
-      lead: "A camera operator and editor who is as much at home shooting fast in the field as carefully composing every single frame. TV, music videos, short films and commercials. Shot and edited in Prague.",
+      lead: "Equally at home shooting fast in the field and carefully composing every single frame. TV, music videos, short films and commercials.",
       workTitle: "Work",
       tabFilm: "Film",
       tabOther: "Videos",
@@ -702,6 +711,7 @@ window.SITE = {
       prevProject: "Previous project",
       nextProject: "Next project",
       playVideo: "Play video",
+      playShowreel: "Play showreel",
       aboutProject: "About the project",
       typeLabel: "Type",
       productionLabel: "Production",
@@ -711,6 +721,8 @@ window.SITE = {
       position: "Crew position",
       linkLabel: "Link",
       linkNone: "Not online yet",
+      linkRequest: "On request",
+      linkProduction: "In production",
       linkYouTube: "On YouTube",
       linkVimeo: "On Vimeo",
       linkOther: "Online",
