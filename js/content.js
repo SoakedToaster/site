@@ -18,6 +18,7 @@ window.SITE = {
 
   // The "O mně / About" section is switched off for now. Set to true to bring it back.
   showAbout: true,
+  aboutPhoto: "media/about/timon.jpg",   // portrait in the About section ("" hides it)
 
   contact: {
     email: "ontimclean@gmail.com",
