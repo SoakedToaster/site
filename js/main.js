@@ -247,6 +247,8 @@
     t("bio").forEach(function (para) { bio.appendChild(el("p", null, para)); });
     var gear = $("#gear");
     gear.textContent = "";
+    var gt = $(".about__gear-title");
+    if (gt) gt.hidden = !t("gearTitle");
     S.gear.forEach(function (g) {
       var row = el("div");
       row.appendChild(el("dt", null, L(g.label)));

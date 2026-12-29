@@ -17,7 +17,7 @@ window.SITE = {
   showreel: "media/showreel.mp4",
 
   // The "O mně / About" section is switched off for now. Set to true to bring it back.
-  showAbout: false,
+  showAbout: true,
 
   contact: {
     email: "ontimclean@gmail.com",
@@ -610,13 +610,12 @@ window.SITE = {
   ],
 
   // Gear, shown in the About section (when showAbout is true).
+  // Quick facts in the About section. More rows can be added back, e.g.:
+  // { label: { cs: "Kamera", en: "Camera" }, value: { cs: "Lumix S5II (vlastní), Sony FX3", en: "Lumix S5II (own kit), Sony FX3" } },
+  // { label: { cs: "Zvuk", en: "Sound" }, value: { cs: "Rode Wireless Pro", en: "Rode Wireless Pro" } },
+  // { label: { cs: "Střih a barvy", en: "Edit and colour" }, value: { cs: "DaVinci Resolve", en: "DaVinci Resolve" } },
   gear: [
-    { label: { cs: "Kamera", en: "Camera" }, value: { cs: "Lumix S5II (vlastní), Sony FX3", en: "Lumix S5II (own kit), Sony FX3" } },
-    { label: { cs: "Točil jsem také na", en: "Also shot on" }, value: { cs: "RED, Blackmagic, Canon, Nikon", en: "RED, Blackmagic, Canon, Nikon" } },
-    { label: { cs: "Pohyb", en: "Movement" }, value: { cs: "Gimbal, steadicam, dolly, z ruky", en: "Gimbal, steadicam, dolly, handheld" } },
-    { label: { cs: "Zvuk", en: "Sound" }, value: { cs: "Rode Wireless Pro", en: "Rode Wireless Pro" } },
-    { label: { cs: "Střih a barvy", en: "Edit and colour" }, value: { cs: "DaVinci Resolve", en: "DaVinci Resolve" } },
-    { label: { cs: "Jazyky", en: "Languages" }, value: { cs: "Čeština a angličtina, obojí rodilý mluvčí", en: "Czech and English, both native" } }
+    { label: { cs: "Jazyky", en: "Languages" }, value: { cs: "Čeština a angličtina, obojí na rodilé úrovni", en: "Czech and English, both native" } }
   ],
 
   // Interface texts.
@@ -679,11 +678,10 @@ window.SITE = {
       nextFilm: "Další film",
       aboutTitle: "O mně",
       bio: [
-        "Jsem kameraman a střihač z Prahy. Na pořadu Svět motorů pro Nova Action jsem dělal kameru i střih, tedy rychlé natáčení bez druhé šance a hotový díl v termínu.",
-        "Na studentských a nezávislých filmech obvykle dělám kameru: steadicam, dolly, stativ i z ruky. S kamarádem vedu ANYMANE.PRODUCTIONS, kde točíme krátké filmy, klipy a svatby.",
-        "Rád se přidám k seriálu, filmu, reklamě nebo jednomu natáčecímu dni."
+        "Nejvíc mě baví hledat pro každý projekt vlastní obrazový jazyk. U krátkého filmu to znamená sednout si s režisérem a rozzáběrovat celý film předem, v terénu zase rychle reagovat a natočit to, co se děje, hned napoprvé.",
+        "Prošel jsem televizí, hranými filmy i svatbami a dnes točím na volné noze v Praze."
       ],
-      gearTitle: "Technika",
+      gearTitle: "",
       contactTitle: "Kontakt",
       contactLead: "Máte projekt, natáčecí den nebo klip? Napište mi.",
       phone: "Telefon",
@@ -750,11 +748,10 @@ window.SITE = {
       nextFilm: "Next film",
       aboutTitle: "About",
       bio: [
-        "I'm a camera operator and editor based in Prague. On Svět motorů for Nova Action I handled both camera and edit: fast run-and-gun shooting with no second takes, and finished episodes on deadline.",
-        "On student and independent films I usually work as DOP, on steadicam, dolly, tripod and handheld. With a friend I run ANYMANE.PRODUCTIONS, where we make short films, music videos and weddings.",
-        "I'm happy to join a series, a film, a commercial or a single shoot day."
+        "What I enjoy most is finding a visual language of its own for every project. On a short film, that means sitting down with the director and shot-listing the whole film in advance; in the field, it means reacting fast and catching what's happening on the first try.",
+        "I've worked in TV, on fiction films and on weddings, and today I shoot freelance in Prague."
       ],
-      gearTitle: "Gear",
+      gearTitle: "",
       contactTitle: "Contact",
       contactLead: "Got a project, a shoot day or a music video? Write to me.",
       phone: "Phone",
